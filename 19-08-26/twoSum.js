@@ -4,7 +4,8 @@ function twoSum(nums, target) {
     for(let i = 0 ; i < nums.length; i++){
     let needed = target - nums[i];
      if(seen.has(needed)){
-        result.push ([nums.indexOf(needed), i]);
+        // result.push ([nums.indexOf(needed), i]);
+        result.push([needed, nums[i]]);
      }
      seen.add(nums[i]);
 
