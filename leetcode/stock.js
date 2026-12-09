@@ -13,34 +13,29 @@
 // Output: 5
 // Explanation: Buy on day 2 (price = 1) and sell on day 5 (price = 6), profit = 6-1 = 5.
 // Note that buying on day 2 and selling on day 1 is not allowed because you must buy before you sell.
-
-
-
-
 var maxProfit = function(prices) {
-    let minPrice = Infinity;
+    let minBuyingPrice = Infinity;
     let maxProfit = 0;
-    let minIndex = 0;
 
-    for(let i = 0 ; i < prices.length ; i++){
-          if(prices[i] < minPrice){
-            minPrice = prices[i]
-          }
-    }
+    for (let i = 0; i < prices.length; i++) {
+        // price[i] =means current Day Price
+        let profit = prices[i] - minBuyingPrice;
 
-    minIndex= prices.indexOf(minPrice);
-    
-    for (let j = minIndex + 1 ; j < prices.length; j++){
-        if (prices[j] - minPrice > maxProfit){
-             maxProfit = prices[j] - minPrice
+        if (profit > maxProfit){
+            maxProfit = profit ;
+        }
+        
+
+         if (prices[i] < minBuyingPrice){
+            minBuyingPrice = prices[i]
         }
     }
 
     return maxProfit
-    
+
 };
 
-let  prices = [7,6,4,3,1]
+let  prices = [7,1,5,3,6,4]
 console.log(maxProfit(prices))
 
 
